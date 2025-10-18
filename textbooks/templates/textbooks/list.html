@@ -1,0 +1,53 @@
+<!-- mid/Jazibconcordiabook/textbooks/templates/textbooks/list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Available Textbooks</title>
+  <style>
+    :root { --shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    body { margin:0; padding:40px 56px; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+           background: radial-gradient(1200px 600px at 20% 0%, #f3d7e6 0%, transparent 50%),
+                       radial-gradient(1200px 600px at 90% 100%, #d8ebfb 0%, transparent 50%), #eef5fb;
+           color:#0f172a;}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    h1{font-size:56px;letter-spacing:-0.02em;margin:0;}
+    .pill{background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;padding:10px 18px;font-weight:600;box-shadow:var(--shadow);}
+    .card{max-width:880px;background:#fff;border-radius:18px;padding:24px 28px;box-shadow:var(--shadow);border:1px solid #eef2f7;position:relative;}
+    .badge{position:absolute;right:18px;top:18px;background:#10b981;color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;}
+    .label{font-weight:700;color:#0f172a;width:140px;display:inline-block;}
+    .muted{color:#64748b;margin-top:40px;}
+    .empty{max-width:880px;background:#f8fafc;border:1px dashed #cbd5e1;color:#0f172a;padding:18px 22px;border-radius:18px;font-weight:600;}
+    .spacer{height:8px;}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Available Textbooks</h1>
+    <div class="pill">Course: {{ course_code }}</div>
+  </div>
+
+  {% if textbooks %}
+    {% for t in textbooks %}
+      <div class="card">
+        <div class="badge">{{ t.condition_label }}</div>
+        <h2 style="margin:0 0 12px 0;font-size:28px;letter-spacing:-0.01em;">{{ t.title }}</h2>
+        <div class="spacer"></div>
+        <div><span class="label">Author:</span> {{ t.author }}</div>
+        {% if t.edition %}
+          <div><span class="label">Edition:</span> {{ t.edition }}</div>
+        {% endif %}
+        <div><span class="label">Course Code:</span> {{ t.course_code }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">
+      <strong>No textbooks</strong> are currently available for <strong>{{ course_code }}</strong>. Please check back later.
+    </div>
+  {% endif %}
+
+  <div class="muted">Showing available textbooks only.</div>
+</body>
+</html>
+
